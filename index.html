@@ -119,6 +119,133 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 #manageCopy{font-size:14px;padding:6px 0;color:var(--accent)}
 @media(max-width:540px){.pwrow{grid-template-columns:1fr;gap:8px}#pwsetup summary{gap:6px;font-size:13px}#pwState{font-size:11px}.actions{gap:7px}.actions button{padding:3px;min-height:42px}.actions .copyLink{font-size:12px}#gate{padding:19px}#gate .gateRow{gap:6px}#demo{gap:5px;font-size:12px}}
 @media(max-width:350px){#pwState{font-size:0}#pwsetup summary{font-size:14px}#gate #gateBack{padding:8px 4px}}
+/* 留言串 */
+body>main{width:min(748px,100% - 40px);padding-bottom:24px}
+.hero{min-height:155px;padding:24px 28px}
+.eyebrow:before{display:none}
+h1{font-size:clamp(28px,5.4vw,37px);margin:7px 0}
+nav{margin-top:18px;scroll-margin-top:10px}
+nav:focus,.post:focus,.child:focus{outline:none}
+.sort span{font-size:13px;font-weight:550}
+#feed{--indent:52px;--size:40px}
+.post,.child{position:relative;scroll-margin-top:20px}
+.post{padding:22px 4px 17px}
+.user{min-height:var(--size);gap:9px;row-gap:3px}
+.user .avatar{width:var(--size);height:var(--size);margin-right:calc(var(--indent) - var(--size) - 9px)}
+.user strong{font-size:16px;font-weight:700}
+.user .stamp{font-size:13px;color:#aaaab2}
+.user .badge{font-size:12px;font-weight:600;padding:1px 6px}
+.post>.content,.child>.content,.post>.actions,.child>.actions,.post>.private-info,.post>.muted,.child>.private-info,.post>.fold,.child>.fold{margin-left:var(--indent)}
+.topic{font-size:20px;line-height:1.5;letter-spacing:.012em;overflow-wrap:anywhere;margin:3px 0 4px;font-weight:750;color:#fffaf2}
+.words{padding:1px 0 4px;line-height:1.75;color:#e1dfe0;white-space:pre-wrap;overflow-wrap:anywhere}
+.actions{gap:14px;margin-top:4px}
+.actions button{display:flex;align-items:center;gap:6px;padding:3px 0;color:var(--sub);font-size:14px}
+.actions .reply{color:#dbd8d6;font-weight:600}
+.actions .reply:before,.actions .lock:before,.fold:before{
+ content:"";display:inline-block;width:18px;height:18px;background:currentColor;flex:none;
+ mask:var(--icon) center/contain no-repeat;-webkit-mask:var(--icon) center/contain no-repeat}
+.actions .reply:before{--icon:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linejoin='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M21 11.4a9 9 0 0 1-9.4 8.8c-1.5 0-2.8-.2-4.2-.8l-5 1.4 1.7-4.5A9.3 9.3 0 1 1 21 11.4Z'/%3E%3C/svg%3E")}
+.actions .lock:before{width:15px;height:15px;--icon:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' xmlns='http://www.w3.org/2000/svg'%3E%3Crect x='4' y='10' width='16' height='12' rx='3'/%3E%3Cpath d='M7 10V7a5 5 0 0 1 10 0v3m-5 5v3'/%3E%3C/svg%3E")}
+.fold{width:calc(100% - var(--indent));margin-top:7px;border:1px solid #38373c;padding:12px 14px;min-height:50px;background:repeating-linear-gradient(120deg,#ffffff03 0 5px,transparent 5px 10px),#1e1e24;color:#f1cbad;font-weight:550}
+.fold:before{--icon:url("data:image/svg+xml,%3Csvg viewBox='0 0 24 24' fill='none' stroke='black' stroke-width='1.8' stroke-linecap='round' xmlns='http://www.w3.org/2000/svg'%3E%3Cpath d='M3 3l18 18M9 5a11 11 0 0 1 3-.5c5.4 0 9.1 5.5 10 7.5-.4 1-1.4 2.5-3 4M5.7 6.7C4 8 2.6 10.2 2 12c1 2.4 5 7.5 10 7.5 2.1 0 3.7-.7 5-1.6M10 10a3 3 0 0 0 4 4'/%3E%3C/svg%3E")}
+.fold[aria-expanded=true]{width:auto;background:none;border:none;min-height:34px;padding:2px 0;color:var(--accent)}
+.fold[aria-expanded=true]:before{display:none}
+.post.hasKids:before{content:'';position:absolute;left:calc(4px + var(--size)/2 - 1px);top:calc(28px + var(--size));bottom:22px;width:2px;background:var(--line)}
+.responses{position:relative;background:var(--bg)}
+.child{--nest:calc(var(--indent) - var(--size)/2 + 1px);margin:0 0 0 var(--indent);border:0;padding:12px 0 0}
+.child:before{content:'';position:absolute;left:calc(-1 * var(--nest));top:0;height:27px;width:calc(var(--nest) - 7px);border-left:2px solid var(--line);border-bottom:2px solid var(--line);border-radius:0 0 0 16px}
+.child:not(:last-child):after{content:'';position:absolute;left:calc(-1 * var(--nest));top:0;bottom:0;border-left:2px solid var(--line)}
+.child>*{--indent:42px;--size:32px}
+.child .user strong{font-size:15px}
+.child .topic{font-size:17px}.child .words{font-size:16px}
+.child .actions{margin-top:0}
+#quick{position:fixed;z-index:3;bottom:calc(env(safe-area-inset-bottom,0px) + 20px);right:max(18px,(100vw - 748px)/2);border-radius:28px;padding:11px 20px;min-height:48px;box-shadow:0 4px 24px #08070788,0 0 0 1px #170e09aa}
+#notice{bottom:calc(26px + env(safe-area-inset-bottom,0px));pointer-events:none}
+/* 下方撰寫區 */
+#composer{scroll-margin-top:10px}
+.writeHeader{margin:18px 0 9px;display:flex;align-items:center;justify-content:space-between}
+.writeHeader h2{font-size:19px;margin:0;font-weight:740}
+.writeHeader .link{font-size:14px;color:var(--sub)}
+#target{margin:0 0 10px;display:flex;gap:14px;align-items:center;justify-content:space-between;padding:7px 14px}
+#target span{order:-1;overflow-wrap:anywhere}#target button{flex:none;min-height:36px}
+#storageWarn{margin:0 0 10px}
+.box{margin-top:0;background:#1b1c21;padding:19px 21px 16px}
+.box:focus-within{border-color:#79604c}
+.heading>.row{flex:1;min-width:0;gap:10px}
+.heading>.privacy{color:var(--sub);font-size:13px}
+#myAvatar{font-size:15px;font-weight:700;width:36px;height:36px}
+#nickname{font-weight:650;font-size:16px;color:var(--text);width:min(240px,100% - 46px);padding:6px 3px;min-height:40px;border:none;border-radius:0;background:transparent}
+#nickname::placeholder{color:#c5c4c9}#nickname:focus{box-shadow:inset 0 -1px var(--accent)}
+.writing{margin-top:12px;padding:0 15px;border:1px solid #414148;border-radius:12px;background:#141518}
+.writing:focus-within{border-color:#c99260}
+.titleLine{display:flex;align-items:center;gap:10px;border-bottom:1px solid #34353c;min-width:0}
+.titleLine input[type=text],.writing textarea,#manage .writing textarea{font-size:16px;outline:none;background:transparent;resize:vertical;margin:0;padding:12px 0;width:100%;border:0;border-radius:0}
+.titleLine input[type=text]{font-weight:700;font-size:18px;line-height:1.42;min-width:0;flex:1}
+.writing textarea{line-height:1.7;min-height:104px}
+.writing ::placeholder{color:#a09fa8}
+.titleCount{font-size:12px;white-space:nowrap;color:var(--sub);font-variant-numeric:tabular-nums}
+.titleLine input:placeholder-shown:not(:focus)+.titleCount{visibility:hidden}
+#manage .writing{margin-top:16px}
+#manage #editBody{min-height:112px;max-height:32dvh}
+#manage .bar{margin-top:7px}#manage .dialog-actions{gap:8px}
+#manage .dialog-actions button,.cta{border-radius:24px}
+#gate #sampleText{white-space:normal}
+#sampleText .topic{font-size:17px;margin:0 0 5px}
+#gate #sampleText .words{padding:0;line-height:1.6;font-size:16px}
+#pwsetup{margin:4px 0 10px;border-top:0}
+#pwsetup summary{padding:4px 0}
+#send{min-height:44px;min-width:104px}
+#count.overflow,#editcount.overflow,.titleCount.overflow{color:#ffac9f;font-weight:700}
+footer{padding:14px 0 calc(15px + env(safe-area-inset-bottom,0px));font-size:13px}
+footer summary{cursor:pointer;text-align:center;min-height:38px;padding:8px 0}
+footer p{margin:8px 0 0}
+@media(max-width:540px){
+ body>main{width:calc(100% - 32px)}
+ .hero{min-height:134px;padding:17px 16px;border-radius:15px}
+ .hero p{font-size:13px}.hero h1{font-size:26px;max-width:81%;margin:6px 0}
+ nav{margin-top:10px;gap:6px}.sort{gap:15px}.sort span{font-size:12px}.sort button{font-size:14px}
+ #sync span{display:none}#sync{width:32px;justify-content:center}
+ #sync svg{height:18px;width:18px}
+ #feed{--size:34px;--indent:44px}
+ .post{padding:18px 0 13px}
+ .post.hasKids:before{left:calc(var(--size)/2 - 1px);top:calc(24px + var(--size))}
+ .user{gap:6px;row-gap:4px}
+ .user .avatar{margin-right:calc(var(--indent) - var(--size) - 6px)}
+ .user .stamp{font-size:12px}
+ .user strong,.child .user strong{font-size:15px}
+ .child>*{--size:29px;--indent:37px}
+ .topic{font-size:18px;margin:4px 0}
+ .post .actions{column-gap:14px;row-gap:0}
+ .post .actions button{padding:4px 0;font-size:13px;min-height:40px}
+ .post .actions .reply{font-size:14px}
+ .writeHeader{margin:12px 0 6px}
+ .writeHeader h2{font-size:18px}
+ .box{padding:12px 14px 14px}.writing{margin-top:10px;padding:0 12px}
+ .heading>.privacy{font-size:12px}.heading>.row{gap:6px}
+ #myAvatar{width:32px;height:32px;font-size:14px}
+ #nickname{width:calc(100% - 38px)}
+ .bar .row{gap:10px}
+ .titleLine input[type=text]{font-size:17px}
+ #pwsetup summary{font-size:14px;gap:6px}#pwState{font-size:12px}
+ #quick{bottom:calc(env(safe-area-inset-bottom,0px) + 14px);right:16px;padding:10px 17px}
+}
+@media(max-width:380px){
+ .heading>.privacy,#pwState{display:none}
+ .sort{gap:12px}.sort button{font-size:14px}
+ .sort span{font-size:12px;margin-left:3px}
+ .actions{column-gap:10px}.post .actions{column-gap:10px}
+ #send{min-width:88px;font-size:14px;padding:8px 12px}
+ .bar .row{gap:7px}.bar .muted{display:inline-block;font-size:12px}
+ .bar{gap:6px}
+}
+@media(max-width:345px){
+ body>main{width:calc(100% - 24px)}
+ .box{padding:10px}.sort{gap:8px}
+ .sort span{font-size:11px}#sync{width:27px}
+ .post .actions{column-gap:9px}
+ .hero p{font-size:12px}
+}
+main:has(#quick:not([hidden])) #notice{bottom:calc(80px + env(safe-area-inset-bottom,0px))}
 </style>
 </head>
 <body>
@@ -152,12 +279,29 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 <p>聊聊你走出戲院後，還在想的那一幕。</p>
 </section>
 <div class="session" id="status" role="status" hidden></div>
-<div class="session" id="target" hidden><button id="cancel">取消回覆</button><span></span></div>
+<nav id="feedTop" aria-label="留言列表" tabindex="-1"><div class="sort" role="group" aria-label="篩選留言"><button data-key="all" aria-pressed="true">全部留言<span id="total"></span></button><button data-key="safe" aria-pressed="false">只看無雷</button><button data-key="own" aria-pressed="false">我的留言</button></div>
+<button class="link" id="sync" aria-label="更新留言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10a9 9 0 1 0-1.5 7M21 3v7h-7"/></svg><span>更新留言</span></button>
+</nav>
+<section id="feed" aria-label="討論內容"></section>
+<button type="button" id="quick" class="cta" aria-controls="form" hidden><svg width="18" height="18" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.9" stroke-linecap="round" stroke-linejoin="round" aria-hidden="true"><path d="M14 5H6a3 3 0 0 0-3 3v10a3 3 0 0 0 3 3h10a3 3 0 0 0 3-3v-6M16 4l4 4M9 15l1-5L18 2a1.4 1.4 0 0 1 2 0l2 2a1.4 1.4 0 0 1 0 2l-8 8Z"/></svg><span>寫留言</span></button>
+<section id="composer" aria-labelledby="composeTitle">
+<div class="writeHeader">
+<h2 id="composeTitle">寫留言</h2>
+<button id="backToFeed" type="button" class="link">回到留言</button>
+</div>
+<div class="session" id="target" hidden><button type="button" id="cancel">取消回覆</button><span></span></div>
 <div id="storageWarn" hidden>這個瀏覽器無法儲存識別碼。若想日後自行管理，建議設定管理密碼並保存管理連結。</div>
 <form class="box" id="form">
 <fieldset id="fields">
-<div class="heading"><div class="row"><label for="nickname">暱稱</label><input id="nickname" type="text" placeholder="你的暱稱" required maxlength="16" autocomplete="off" aria-label="暱稱"></div><span>免註冊 · 公開討論</span></div>
-<textarea id="body" placeholder="寫下你的觀影心得…" required rows="3" maxlength="600" aria-label="留言內容"></textarea>
+<div class="heading">
+<div class="row"><span id="myAvatar" class="avatar" aria-hidden="true"></span><input id="nickname" type="text" placeholder="你的暱稱" required maxlength="16" autocomplete="nickname" aria-label="暱稱"></div>
+<span class="privacy">免註冊 · 公開討論</span>
+</div>
+<div class="writing"><div class="titleLine">
+<input type="text" id="postTitle" placeholder="標題（選填）" autocomplete="off" aria-label="留言標題（選填）" maxlength="60" aria-describedby="titleCount">
+<span id="titleCount" class="titleCount">0 / 60</span>
+</div>
+<textarea id="body" placeholder="寫下你的觀影心得…" required rows="3" maxlength="600" aria-label="留言內容" aria-describedby="count"></textarea></div>
 <details id="pwsetup">
 <summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>管理密碼（選填）<span id="pwState">可跨裝置編輯、刪除</span></summary>
 <div class="pwrow">
@@ -169,15 +313,12 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 </details>
 
 <div class="bar">
-<div class="row"><label class="switch"><input type="checkbox" id="spoiler" checked>內含劇透</label><span class="muted" id="count">0 / 600</span></div>
-<button type="submit" id="send" class="cta"><span>送出留言</span><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="m3 3 18 9-18 9 2-9Zm2 9h16" stroke-linejoin="round"/></svg></button></div>
+<div class="row"><label class="switch"><input type="checkbox" id="spoiler" checked>內含劇透</label><span class="muted" id="count" title="若有標題，內文可用字數會隨之調整。">0 / 600</span></div>
+<button type="submit" id="send" class="cta"><span>送出留言</span></button></div>
 </fieldset><p id="error" role="alert" hidden></p>
 </form>
-<nav><div class="sort" role="group" aria-label="篩選留言"><button data-key="all" aria-pressed="true">全部<span id="total"></span></button><button data-key="safe" aria-pressed="false">只看無雷</button><button data-key="own" aria-pressed="false">我的留言</button></div>
-<button class="link" id="sync" aria-label="更新留言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10a9 9 0 1 0-1.5 7M21 3v7h-7"/></svg><span>更新留言</span></button>
-</nav>
-<section id="feed" aria-label="討論內容"></section>
-<footer>「我的留言」只列出這個瀏覽器發表的內容。設過管理密碼的留言可在其他裝置點「密碼管理」編輯或刪除。<br>沒有設密碼時，清除網站資料、退出無痕模式或換裝置，會失去自行管理的權限。請避免使用共用裝置。<br>暱稱由訪客自填，未驗證身分。請勿留下個資。<br>有雷留言預設收起，點開後才會顯示。是否含雷由留言者自行標記。</footer>
+</section>
+<footer><details><summary>留言管理與隱私說明</summary><p>「我的留言」只列出這個瀏覽器發表的內容。設過管理密碼的留言可在其他裝置點「密碼管理」編輯或刪除。<br>沒有設密碼時，清除網站資料、退出無痕模式或換裝置，會失去自行管理的權限。請避免使用共用裝置。<br>暱稱由訪客自填，未驗證身分。請勿留下個資。<br>有雷留言的標題與內容會一起收起。是否含雷由留言者自行標記。</p></details></footer>
 <div id="notice" role="status" hidden></div>
 </main>
 <dialog id="gate" aria-labelledby="gateTitle">
@@ -190,7 +331,7 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 <label class="switch"><input type="checkbox" id="showGate">顯示密碼</label>
 </div>
 <div id="gateResult" hidden>
-<p id="sampleText"></p>
+<div id="sampleText"></div>
 <button type="button" id="gateShare">複製管理連結</button>
 <p id="gateShareNote" role="status"></p>
 </div>
@@ -202,7 +343,11 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 <h2 id="dialogTitle">編輯留言</h2>
 <p id="desc"></p>
 <div id="editFields">
-<textarea id="editBody" aria-label="修改內容" rows="5" maxlength="600"></textarea>
+<div class="writing"><div class="titleLine">
+<input type="text" id="editTitle" placeholder="標題（選填）" autocomplete="off" aria-label="修改標題（選填）" maxlength="60" aria-describedby="editTitleCount">
+<span id="editTitleCount" class="titleCount">0 / 60</span>
+</div>
+<textarea id="editBody" aria-label="修改內容" placeholder="留言內容" rows="5" maxlength="600" aria-describedby="editcount"></textarea></div>
 <div class="bar"><label class="switch"><input id="editTag" type="checkbox">內含劇透</label><span id="editcount"></span></div>
 </div>
 <p id="memo"></p>
@@ -214,7 +359,7 @@ nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
 
 <script>
 'use strict';
-const config={"api":"https://script.google.com/macros/s/AKfycbwUWgcvsvuqo_RzTV8REPa4gU-DXVNhzGZ_tdtRhkVIo70lHWfyOH6sEUXjnjg23XtcAw/exec","title":"電影同好會","preview":false};
+const config={"api":"https://script.google.com/macros/s/AKfycbxkT_9x0a9eZyzTiV7_AWJa5r4orlFM6ALSYuTNy6BotvrfdfkecPrFXInyeaiJguwH2A/exec","title":"電影同好會","preview":false};
 const $=id=>document.getElementById(id);
 const demo=config.preview, movie=config.title, board=config.api;
 document.title=movie+'｜散場後'; $('movie').textContent=movie;
@@ -235,7 +380,90 @@ function node(tag,cls,str){const el=document.createElement(tag);if(cls)el.classN
 function note(text){clearTimeout(timer);$('notice').textContent=text;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3700)}
 function error(text){$('error').textContent=text;$('error').hidden=!text}
 function status(text){$('status').textContent=text;$('status').hidden=!text}
+// v3 的 D 欄仍是純文字。只辨認本版加上分隔符號的標題，舊留言的第一行一律保留。
+const TITLE_BREAK='】\u2063\n',TITLE_LIMIT=60,BODY_LIMIT=600;
+function cleanDraft(value){
+  return value.normalize('NFC').replace(/\r\n?/g,'\n')
+    .replace(/[\u0000-\u0009\u000b-\u001f\u007f\u200b\u202a-\u202e\u2063\u2066-\u2069\ufeff]/g,'').trim();
+}
+function draftText(name,value){
+  const title=cleanDraft(name).replace(/[\n\u2028\u2029]/g,' '),body=cleanDraft(value);
+  const prefix=title?'【'+title+TITLE_BREAK:'',budget=BODY_LIMIT-prefix.length;
+  const issue=title.length>TITLE_LIMIT?'標題最多 60 字。':!body?'請填寫留言內容。':
+    body.length>budget?'內文超過 '+(body.length-budget)+' 字，請縮短標題或內容。':'';
+  return {title,body,budget,issue,text:prefix+body};
+}
+function splitText(text){
+  const i=text.indexOf(TITLE_BREAK);
+  if(text.startsWith('【')&&i>1&&i<=TITLE_LIMIT+1&&text.indexOf('\n')===i+2&&text.length>i+TITLE_BREAK.length)
+    return {title:text.slice(1,i),body:text.slice(i+TITLE_BREAK.length)};
+  return {title:'',body:text};
+}
+function renderMessage(dest,text){
+  const {title,body}=splitText(text);
+  dest.replaceChildren();
+  if(title)dest.append(node('h3','topic',title));
+  dest.append(node('p','words',body));
+}
+function counters(edit=false){
+  const title=$(edit?'editTitle':'postTitle'),body=$(edit?'editBody':'body');
+  const t=$(edit?'editTitleCount':'titleCount'),b=$(edit?'editcount':'count');
+  const draft=draftText(title.value,body.value);
+  t.textContent=draft.title.length+' / '+TITLE_LIMIT;
+  b.textContent=draft.body.length+' / '+draft.budget;
+  t.classList.toggle('overflow',draft.title.length>TITLE_LIMIT);
+  b.classList.toggle('overflow',draft.body.length>draft.budget);
+  return draft;
+}
+function configureFields(edit){
+  const title=$(edit?'editTitle':'postTitle'),body=$(edit?'editBody':'body');
+  title.oninput=body.oninput=()=>{
+    counters(edit);
+    if(edit)$('warn').hidden=true;else error('');
+  };
+  title.onkeydown=e=>{
+    if(e.key==='Enter'&&!e.isComposing&&e.keyCode!==229){e.preventDefault();body.focus()}
+  };
+}
+configureFields(false);configureFields(true);
+function paintAvatar(icon,nick){
+  const initial=Array.from(nick.trim())[0]||'我',h=(initial.codePointAt(0)*41)%360;
+  icon.textContent=initial;
+  icon.style.background=nick.trim()?'hsl('+h+' 30% 23%)':'#4b3524';
+  icon.style.color=nick.trim()?'hsl('+h+' 73% 83%)':'#ffce9b';
+}
+$('nickname').oninput=()=>paintAvatar($('myAvatar'),$('nickname').value);
+$('nickname').oninput();
+function focusWriter(){
+  $('composer').scrollIntoView({block:'start'});
+  const field=!$('nickname').value.trim()?'nickname':target||$('postTitle').value?'body':'postTitle';
+  $(field).focus({preventScroll:true});
+}
+function jumpToPost(id){
+  let post=id?document.getElementById('message-'+id):null;
+  if(post&&!post.getClientRects().length)post=post.closest('.post');
+  const to=post||$('feedTop');
+  to.focus({preventScroll:true});
+  const anchor=to===$('feed').firstElementChild?$('feedTop'):to;
+  anchor.scrollIntoView({block:'start'});
+}
+$('backToFeed').onclick=()=>jumpToPost('');
+$('quick').onclick=focusWriter;
+function quickState(){
+  const quick=$('quick');
+  quick.hidden=!allow||busy||$('composer').getBoundingClientRect().top<window.innerHeight+12;
+  quick.querySelector('span').textContent=target?'繼續回覆':'寫留言';
+}
+let moving=false;
+function queueQuick(){
+  if(moving)return;
+  moving=true;requestAnimationFrame(()=>{moving=false;quickState()});
+}
+window.addEventListener('scroll',queueQuick,{passive:true});
+window.addEventListener('resize',queueQuick);
+if(window.ResizeObserver)new ResizeObserver(queueQuick).observe($('feed'));
 function state(){
+  queueQuick();
   $('fields').disabled=busy;
   $('send').disabled=!allow||busy||updating;
   $('sync').disabled=busy||updating;
@@ -254,12 +482,13 @@ function applyMode(){
 function address(post){
   if(busy)return;
   target=post;$('target').hidden=!post;
-  $('target').querySelector('span').textContent=post?'回覆 '+post.nick:'';
+  $('composeTitle').textContent=post?'寫回覆':'寫留言';
+  $('target').querySelector('span').textContent=post?'回覆給 '+post.nick:'';
   $('spoiler').disabled=Boolean(post&&post.spoiler);
   $('spoiler').checked=true;
   $('body').placeholder=post?'寫下你的回覆…':'寫下你的觀影心得…';
   state();
-  if(post){$('target').scrollIntoView({block:'start'});($('nickname').value?$('body'):$('nickname')).focus()}
+  if(post)focusWriter();
 }
 // 'read' 與所有寫入皆在 POST 本文送出憑證。網址、暱稱與留言編號均不授權操作。
 function accept(result){
@@ -381,7 +610,7 @@ $('gateForm').onsubmit=async ev=>{
     $('gateTitle').textContent='管理這則'+(item.parent?'回覆':'留言');
     $('gateIntro').textContent=item.nick+(item.hidden?' · 未公開':'')+(item.spoiler?' · 有雷':'')+(!canEdit?' · 已停止編輯':'');
     $('gateInputs').hidden=true;$('gateResult').hidden=false;
-    $('sampleText').textContent=item.text;$('gateShare').hidden=demo;
+    renderMessage($('sampleText'),item.text);$('gateShare').hidden=demo;
     $('gateShareNote').textContent=demo?'此為離線預覽。':'建議保留管理連結，方便在內容待審時繼續管理。';
     $('gateEdit').hidden=!canEdit;$('gateDelete').hidden=false;button.hidden=true;
     $('gateBack').textContent='關閉';
@@ -406,9 +635,11 @@ function manage(p,action,proof){
   const del=action==='delete', kind=p.parent?'回覆':'留言';
   choice={p,action,proof};
   $('dialogTitle').textContent=del?'刪除這則'+kind+'？':'編輯'+kind;
-  $('desc').textContent=del?'確認後，這則'+kind+'的暱稱和內容會從目前的留言表移除，無法自行復原。':'以「'+p.nick+'」發表。儲存後將標示為已編輯。';
-  $('editFields').hidden=del;$('editBody').value=del?'':p.text;
-  $('editcount').textContent=p.text.length+' / 600';
+  $('desc').textContent=del?'確認後，這則'+kind+'的暱稱、標題和內容會從目前的留言表移除，無法自行復原。':'以「'+p.nick+'」發表。儲存後將標示為已編輯。';
+  const parts=splitText(p.text);
+  $('editFields').hidden=del;$('editTitle').value=del?'':parts.title;
+  $('editBody').value=del?'':parts.body;
+  counters(true);
   $('editTag').checked=Boolean(p.spoiler||p.parentSpoiler);
   $('editTag').disabled=Boolean(p.parentSpoiler);
   $('memo').textContent=del?(p.parent?'只會移除這則回覆。':'其他人的回覆會保留。若有回覆，原處會顯示「原留言已由作者刪除」。'):
@@ -419,24 +650,24 @@ function manage(p,action,proof){
   $('manage').showModal();(del?$('discard'):$('editBody')).focus();
 }
 function caution(msg){$('warn').textContent=msg;$('warn').hidden=false}
-$('editBody').oninput=()=>{$('editcount').textContent=$('editBody').value.length+' / 600'};
 $('discard').onclick=()=>{if(!busy)$('manage').close()};
 $('manage').oncancel=e=>{if(busy)e.preventDefault()};
-$('manage').onclose=()=>{choice=null;$('editBody').value='';$('desc').textContent=''};
+$('manage').onclose=()=>{choice=null;$('editTitle').value='';$('editBody').value='';$('desc').textContent=''};
 $('manager').addEventListener('submit',async ev=>{
   ev.preventDefault();if(!choice||busy||updating)return;
   const {p,action,proof}=choice;
   const data={device,action,id:p.id,rev:p.rev||0};
   if(proof)data.proof=proof;
   if(action==='edit'){
-    data.text=$('editBody').value.trim();data.spoiler=$('editTag').checked;
-    if(!data.text){caution('請寫下內容。若想移除留言，請取消後選擇刪除。');return}
+    const draft=counters(true);
+    if(draft.issue){caution(draft.issue);return}
+    data.text=draft.text;data.spoiler=$('editTag').checked;
     if(data.text===p.text&&data.spoiler===p.spoiler){caution('內容與原本相同。');return}
   }
   const label=$('confirm').textContent,lockTag=$('editTag').disabled;
   busy=true;state();$('warn').hidden=true;
   $('confirm').textContent=action==='edit'?'儲存中…':'刪除中…';
-  for(const id of ['confirm','discard','editBody','editTag'])$(id).disabled=true;
+  for(const id of ['confirm','discard','editTitle','editBody','editTag'])$(id).disabled=true;
   try{
     const res=await transport(data);
     if(!res.ok){caution(res.message);return}
@@ -449,7 +680,7 @@ $('manager').addEventListener('submit',async ev=>{
   }catch{caution('無法確認變更。請先取消並更新留言，確認結果後再操作。')}
   finally{
     busy=false;
-    for(const id of ['confirm','discard','editBody'])$(id).disabled=false;
+    for(const id of ['confirm','discard','editTitle','editBody'])$(id).disabled=false;
     $('editTag').disabled=lockTag;$('confirm').textContent=label;state();
   }
 });
@@ -498,31 +729,33 @@ $('switchDevice').onclick=()=>{
   $('demoLabel').textContent=device===demoA?'離線預覽 · 裝置 A':'離線預覽 · 裝置 B';
   $('switchDevice').textContent=device===demoA?'模擬換裝置':'回到裝置 A';
   for(const p of posts)p.mine=!p.deleted&&demoOwners.get(p.id)===device;
-  $('form').reset();resetNew();$('count').textContent='0 / 600';pending=null;
+  $('form').reset();resetNew();counters();$('nickname').oninput();pending=null;
   filter='all';opened.clear();address(null);error('');render();state();
   note('已切換裝置。找到該則內容，點「密碼管理」。');
 };
 function replyButton(post,box){
-  const action=node('button','reply','↩　回覆');
+  const action=node('button','reply','回覆');
   action.onclick=()=>address(post);box.append(action);
 }
 function drawPost(p,child,children){
   const el=node('article',child?'child':'post'),user=node('div','user');
+  el.id='message-'+p.id;el.tabIndex=-1;
+  const hasKids=Boolean(children&&children.length);
+  if(hasKids&&!p.deleted)el.classList.add('hasKids');
   if(p.deleted){
     el.append(node('p','tombstone','原留言已由作者刪除'));
     for(const c of (children||[]))el.append(drawPost(c,true));
     return el;
   }
-  const initial=Array.from(p.nick)[0]||'影',h=(initial.codePointAt(0)*41)%360;
-  const icon=node('span','avatar',initial);icon.setAttribute('aria-hidden','true');
-  icon.style.background='hsl('+h+' 29% 22%)';icon.style.color='hsl('+h+' 68% 82%)';
+  const icon=node('span','avatar');icon.setAttribute('aria-hidden','true');
+  paintAvatar(icon,p.nick);
   const time=node('time','stamp',new Date(p.ts).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}));
   user.append(icon,node('strong','',p.nick));
   if(p.mine)user.append(node('span','badge own','我的'));
   if(p.rev)time.classList.add('edited');
   if(p.spoiler||p.parentSpoiler)user.append(node('span','badge','有雷'));user.append(time);el.append(user);
   const content=node('div','content');
-  content.append(node('p','words',p.text));
+  renderMessage(content,p.text);
   if(p.hidden)el.append(node('p','private-info','未公開 · 待審核或已隱藏'));
   if(filter==='own'&&p.parent)el.append(node('div','muted','這是你發表的回覆'));
   const actions=node('div','actions');
@@ -541,23 +774,24 @@ function drawPost(p,child,children){
     const del=node('button','remove','刪除');del.onclick=()=>manage(p,'delete');actions.append(del)
   }
   if(!p.mine && !p.protected && actions.childElementCount)content.append(actions);
-  const kids=node('div');
+  const kids=node('div','responses');
   if(children)for(const childPost of children)kids.append(drawPost(childPost,true));
   if(p.spoiler||p.parentSpoiler){
     const fold=node('button','fold');
-    function paint(){const shown=opened.has(p.id);content.hidden=!shown;kids.hidden=!shown;fold.setAttribute('aria-expanded',String(shown));fold.textContent=shown?'收起劇透  ⌃':'含有劇透，點開查看'+(children&&children.length?'（含 '+children.length+' 則回覆）':'')+'  ⌄'}
+    function paint(){const shown=opened.has(p.id);content.hidden=!shown;kids.hidden=!shown;fold.setAttribute('aria-expanded',String(shown));el.classList.toggle('hasKids',shown&&hasKids);fold.textContent=shown?'收起劇透':'顯示劇透'+(hasKids?'與 '+children.length+' 則回覆':'內容')}
     fold.onclick=()=>{if(opened.has(p.id))opened.delete(p.id);else opened.add(p.id);paint()};
     paint();el.append(fold)
   }
   el.append(content);if((p.mine||p.protected)&&actions.childElementCount)el.append(actions);if(children&&children.length)el.append(kids);return el;
 }
 function render(){
+  queueQuick();
   $('total').textContent=posts.filter(p=>!p.deleted).length;
   document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===filter)));
   if(filter==='own'){
     const personal=posts.filter(p=>p.mine).concat(privatePosts).sort((a,b)=>b.ts-a.ts);
     const pane=document.createDocumentFragment();
-    if(!personal.length)pane.append(node('p','empty','這個瀏覽器尚未發表留言。若曾設定密碼，請到「全部」找到留言並點「密碼管理」。'));
+    if(!personal.length)pane.append(node('p','empty','這個瀏覽器尚未發表留言。若曾設定密碼，請到「全部留言」找到留言並點「密碼管理」。'));
     else for(const p of personal)pane.append(drawPost(p,false));
     $('feed').replaceChildren(pane);
     return;
@@ -596,8 +830,10 @@ async function sync(){
 $('form').addEventListener('submit',async ev=>{
   ev.preventDefault();
   if(busy||updating||!allow)return;
-  const nick=$('nickname').value.trim(),text=$('body').value.trim();
-  if(!nick||!text){error('暱稱和留言都要填寫。');return}
+  const nick=$('nickname').value.trim(),draft=counters();
+  if(!nick){error('請填寫暱稱。');return}
+  if(draft.issue){error(draft.issue);return}
+  const text=draft.text;
   const password=$('newPass').value,repeat=$('repeatPass').value;
   if(password||repeat){
     const problem=passError(password,repeat);
@@ -607,7 +843,7 @@ $('form').addEventListener('submit',async ev=>{
   const sig=JSON.stringify(data)+Boolean(password);
   if(!pending||sig!==pending.sig)pending={sig,nonce:rand(),ref:rand()};
   data.nonce=pending.nonce;busy=true;state();error('');
-  let sent=false;
+  let sent=false,added='';
   try{
     if(password){
       data.ref=pending.ref;
@@ -615,7 +851,7 @@ $('form').addEventListener('submit',async ev=>{
     }
     const response=await transport(data);
     if(!response.ok){error(response.message);return}
-    sent=true;pending=null;
+    sent=true;pending=null;added=response.added||'';
     if(!demo)save('nick',nick);
     if(response.review)filter='own';
     else if(filter!=='own'&&data.spoiler)filter='all';
@@ -623,16 +859,15 @@ $('form').addEventListener('submit',async ev=>{
     if(response.duplicate)note('上次已送出。請以當時的管理設定為準。');
     else if(password)note(demo?'已設定密碼。按上方「模擬換裝置」試試看。':response.review?'等待審核。請到「我的留言」複製管理連結。':'已發布。可從「我的留言」複製管理連結。');
     else note(response.review?'已收到，等待審核。可從「我的留言」管理。':demo?'已加入預覽，未上傳。':data.spoiler?'已發布，劇透內容已收起。':'已發布。');
-    $('body').value='';$('count').textContent='0 / 600';resetNew();
+    $('postTitle').value='';$('body').value='';counters();resetNew();
   }catch(err){error(err.message==='webcrypto'?cryptoMessage():'無法確認是否送達，請先更新留言查看。若仍未出現，再按一次送出。')}
   finally{
-    busy=false;if(sent){address(null);applyMode();render()}state();
+    busy=false;if(sent){address(null);applyMode();render();jumpToPost(added)}state();
 
   }
 });
-$('cancel').onclick=()=>address(null);
+$('cancel').onclick=()=>{const prev=target;address(null);if(prev)jumpToPost(prev.id)};
 $('sync').onclick=sync;
-$('body').oninput=()=>{$('count').textContent=$('body').value.length+' / 600'};
 document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{filter=b.dataset.key;render()});
 $('share').onclick=async()=>{
   const url=location.origin+location.pathname;
@@ -643,9 +878,9 @@ $('share').onclick=async()=>{
 if(demo){
   const t=Date.now();
   posts=[
-    {id:'1',mine:true,rev:0,parent:'',ts:t-900000,spoiler:false,nick:'第七排靠走道',text:'散場後腦中一直在播片尾那首歌。你們最喜歡哪一段配樂？'},
-    {id:'2',parent:'',ts:t-720000,spoiler:true,nick:'小島',text:'第一次看只注意到最後的背影，第二次才發現牆上的時鐘停了。'},
-    {id:'3',mine:false,rev:0,parent:'1',ts:t-500000,spoiler:false,nick:'阿光',text:'想投開場的鋼琴一票。前面幾個音一出來就安靜了。'}
+    {id:'1',mine:true,rev:0,parent:'',ts:t-800000,spoiler:false,nick:'第七排靠走道',text:draftText('有人也坐到片尾曲播完嗎？','本來已經拿好外套了，前奏一下又坐了回去。你們最喜歡哪一段配樂？').text},
+    {id:'2',parent:'',ts:t-1280000,spoiler:true,nick:'小島',text:draftText('最後一幕牆上的時鐘','第一次看只注意到背影，第二次才發現，牆上的時鐘停在他離家的那一刻。').text},
+    {id:'3',mine:false,rev:0,parent:'1',ts:t-200000,spoiler:false,nick:'阿光',text:'想投開場的鋼琴一票。前面幾個音一出來就安靜了。'}
     ,{id:'4',mine:true,rev:0,parent:'2',ts:t-420000,spoiler:true,parentSpoiler:true,nick:'第七排靠走道',text:'這個細節我第二次看才注意到。'}
   ];
   const ids=new Map(posts.map(p=>[p.id,rand()]));
