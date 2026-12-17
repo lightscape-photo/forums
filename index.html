@@ -1,0 +1,658 @@
+<!doctype html>
+<html lang="zh-Hant-TW">
+<head>
+<meta charset="utf-8">
+<meta name="viewport" content="width=device-width,initial-scale=1,viewport-fit=cover">
+<meta name="color-scheme" content="dark">
+<meta name="referrer" content="no-referrer">
+<meta name="description" content="一起聊聊剛看完的電影。有雷內容請標記劇透。">
+<meta name="robots" content="noindex,nofollow">
+<title>散場後 · 電影討論區</title>
+<link rel="icon" href="data:,">
+<style>
+*{box-sizing:border-box}
+:root{color-scheme:dark;--bg:#101114;--card:#1b1c21;--text:#f6f2e8;--sub:#b3b2b5;--line:#35363c;--accent:#ffb269;--warm:#ffdfb5}
+body{margin:0;background:var(--bg);color:var(--text);font:16px/1.65 system-ui,"Noto Sans TC","PingFang TC","Microsoft JhengHei",sans-serif;-webkit-font-smoothing:antialiased}
+button,input,textarea{font:inherit}button{cursor:pointer;border:0;background:none;color:inherit;padding:0;min-height:42px;touch-action:manipulation}button:hover{color:#fff}button:disabled{opacity:.52;cursor:default}button:focus-visible,input:focus-visible,textarea:focus-visible{outline:2px solid var(--accent);outline-offset:3px}
+[hidden]{display:none!important}
+body>main{width:min(792px,100% - 40px);margin:auto;padding-bottom:54px}
+header,nav,.row,.user,.brand,.bar,.switch,.heading,.cta,.link,.sort{display:flex;align-items:center}
+header,nav,.bar,.heading{justify-content:space-between}
+header{padding:15px 0}.brand{font-weight:800;letter-spacing:.09em;font-size:19px;gap:10px}.brand small{font:600 10px/1.2 ui-monospace,monospace;letter-spacing:.16em;color:var(--accent);margin-left:1px}
+svg{vertical-align:middle;flex:none}button.link{font-size:14px;gap:7px;color:#c6c5c7}button.link:hover{color:var(--accent)}
+.hero{isolation:isolate;position:relative;overflow:hidden;min-height:185px;padding:32px;display:flex;flex-direction:column;justify-content:center;align-items:flex-start;background:linear-gradient(120deg,#241f22,#15141b);border-radius:19px;border:1px solid #3a3436}
+.hero>svg{position:absolute;right:0;top:0;width:100%;height:100%;z-index:-2}
+.hero:before{position:absolute;inset:0;content:'';background:linear-gradient(90deg,#1a151be8 0%,#1a151b98 43%,transparent 75%);z-index:-1}
+.eyebrow{font-size:12px;letter-spacing:.15em;color:var(--warm);font-weight:650;display:flex;align-items:center;gap:10px}.eyebrow:before{content:'';background:var(--accent);width:21px;height:2px}
+h1{font-size:clamp(29px,5.6vw,41px);line-height:1.27;margin:11px 0 9px;font-weight:850;letter-spacing:.015em;overflow-wrap:anywhere;max-width:78%;text-shadow:0 2px 18px #141216}
+p{margin:0}.hero p{font-size:14px;color:#ded5d1;text-shadow:0 1px 4px #111}
+.box{background:var(--card);border:1px solid var(--line);border-radius:16px;margin-top:18px;padding:20px 22px}
+.heading{gap:12px;flex-wrap:wrap}.heading label{font-size:14px;font-weight:650}.heading span,.muted,.stamp,footer{font-size:13px;color:var(--sub)}
+fieldset{border:0;padding:0;margin:0;min-width:0}
+input[type=text],textarea{outline:none;display:block;width:100%;border:1px solid #404046;background:#131418;color:var(--text);border-radius:10px;padding:10px 13px;resize:vertical;font-size:16px}
+input[type=text]:focus,textarea:focus{border-color:var(--accent);outline:none}
+textarea{min-height:92px;line-height:1.55;max-height:380px;margin:13px 0 9px}
+::placeholder{color:#8d8d95}
+input[type=text]{width:172px;font-size:16px;min-width:0;line-height:1.45}
+.switch,.row{gap:9px}.switch{font-size:14px;cursor:pointer;min-height:42px}
+input[type=checkbox]{margin:0;cursor:pointer;accent-color:var(--accent);width:17px;height:17px}
+.cta{gap:8px;justify-content:center;color:#251609;background:var(--accent);padding:9px 20px;border-radius:10px;font-weight:750;font-size:15px}
+.cta:hover{color:#17120f;background:#ffc48e}
+.bar{gap:10px}.bar .row{gap:14px}.bar .muted{font-size:12px;font-variant-numeric:tabular-nums}
+nav{margin-top:26px;border-bottom:1px solid var(--line);gap:12px}
+.sort{gap:22px}.sort button{font-size:16px;min-height:49px;border-bottom:3px solid transparent;color:var(--sub);font-weight:600}.sort button[aria-pressed=true]{border-color:var(--accent);color:var(--text)}.sort span{font-size:12px;color:var(--accent);margin-left:5px}
+.segment{margin-top:14px}.session{background:#30271e;border-radius:10px;padding:12px 14px;margin-top:14px;color:var(--warm);font-size:14px}.session button{min-height:30px;color:var(--accent);float:right}
+.user{gap:10px}.avatar{display:grid;place-items:center;flex:none;width:34px;height:34px;border-radius:50%;font-weight:750;font-size:15px}
+.user strong{font-size:15px;overflow-wrap:anywhere;min-width:0;line-height:1.4}.stamp{margin-left:auto;white-space:nowrap;font-variant-numeric:tabular-nums}.post{padding:22px 4px;border-bottom:1px solid var(--line)}
+.words{white-space:pre-wrap;overflow-wrap:anywhere;padding:10px 0 4px;line-height:1.85}
+.badge{font-size:11px;font-weight:700;letter-spacing:.06em;color:#ffc1a1;background:#492e25;padding:2px 7px;border-radius:6px;white-space:nowrap}
+.fold{width:100%;border-radius:9px;margin:13px 0 4px;padding:10px 16px;min-height:48px;background:repeating-linear-gradient(125deg,#ffffff02 0 6px,#ffffff04 6px 12px),#242328;display:flex;align-items:center;justify-content:center;gap:8px;color:#e8c8ad;font-size:14px}
+.fold:hover{background:#343138}.reply{color:var(--sub);font-size:14px;gap:6px;display:flex;align-items:center;min-height:36px}.reply:hover{color:var(--accent)}.child{margin:8px 0 0 15px;border-left:2px solid #39383e;padding:7px 0 7px 18px}.child .avatar{height:28px;width:28px;font-size:13px}.child .words{font-size:15px}
+.empty{padding:38px 10px;text-align:center;color:var(--sub);font-size:15px}.empty strong{font-size:18px;display:block;color:var(--text);margin-bottom:5px}
+footer{padding:24px 0;font-size:12px;line-height:1.8}
+#demo{background:#3f3023;color:var(--warm);font-size:13px;text-align:center;padding:8px}
+#error{color:#ffbfac;font-size:14px;margin:9px 0}#notice{position:fixed;bottom:24px;left:50%;max-width:90%;width:max-content;transform:translateX(-50%);background:#f7ede1;box-shadow:0 10px 35px #0006;padding:12px 20px;color:#221913;font-size:14px;font-weight:650;border-radius:12px;z-index:5}
+@media(max-width:540px){body>main{width:calc(100% - 28px)}header{padding:10px 2px}.hero{padding:23px 18px;min-height:162px;border-radius:15px}.hero>svg{width:118%;height:108%;right:-7.5%}.hero p{font-size:13px}.box{padding:16px 14px}.heading{gap:7px}.heading span{font-size:12px}.heading label{display:none}.heading .row{flex:1;min-width:94px}input[type=text]{width:100%}.bar .row{gap:9px}.cta{padding:10px 14px}.sort{gap:18px}.sort button{font-size:15px}.brand small{font-size:9px}.user{gap:8px}.stamp{font-size:12px}.post{padding:18px 2px}nav{margin-top:16px}.switch{font-size:13px}.words{font-size:16px}.hero:before{background:linear-gradient(90deg,#17141ae0,#17141a50 68%,#17141a05)}}
+@media(max-width:360px){.bar .muted,.brand small{display:none}.sort{gap:12px}.bar .cta{font-size:14px}#sync{font-size:13px}}
+.actions{display:flex;align-items:center;flex-wrap:wrap;gap:10px;margin-top:4px}
+.actions button{font-size:14px;min-height:40px;padding:4px 5px;color:#d5d3d2}
+.actions button:hover{color:var(--accent)}
+.actions .remove{color:#ffac9f}
+.actions .edit{margin-left:auto}
+.actions .reply{padding-left:0}
+.user{flex-wrap:wrap;row-gap:5px}
+.user .own{color:#ffe0b2;background:#473623}
+.stamp.edited{display:flex;gap:8px;align-items:center}
+.stamp.edited::before{content:"已編輯";color:var(--sub);font-size:11px}
+.tombstone,.private-info{font-size:14px;color:var(--sub);padding:6px 0}
+.private-info{color:var(--warm);font-size:13px}
+#storageWarn{margin:10px 0 0;color:var(--warm);font-size:13px}
+#manage{background:#1e1e24;width:min(496px,calc(100% - 24px));max-height:90dvh;border:1px solid #454349;border-radius:19px;padding:23px;color:var(--text);box-shadow:0 22px 80px #0008}
+#manage::backdrop{background:rgb(5 6 10 / 77%)}
+#manage h2{font-size:21px;margin:0 0 6px}
+#manage p{font-size:14px;color:#cac8ca}
+#manage .dialog-actions{display:flex;justify-content:flex-end;gap:14px;margin-top:18px}
+#manage .dialog-actions button{padding:10px 18px;min-height:44px}
+#manage label{font-size:15px}
+#manage .danger{background:#ff9b85;color:#2b1510}
+#manage #warn{margin-top:10px;color:#ffb9a5}
+#manage textarea{margin:18px 0 0;min-height:135px;max-height:42dvh}
+#manage .bar{margin-top:4px}
+#manage #memo{margin-top:7px;color:#ffdaae;font-size:13px}
+#manage #editcount{font-size:13px;color:var(--sub)}
+:root:has(#manage[open]){overflow:hidden}
+@media(max-width:540px){
+.sort{gap:13px}.sort button{font-size:14px}.sort span{font-size:11px;margin-left:3px}
+#sync{font-size:13px;gap:5px}.user .stamp{font-size:11px}.user strong{font-size:14px}
+nav{gap:5px}#manage{padding:18px}.post .actions{gap:8px}
+}
+@media(max-width:365px){#sync span{display:none}#sync{width:30px;justify-content:center}.sort{gap:12px}.sort button{font-size:14px}}
+#demo{display:flex;flex-wrap:wrap;gap:10px;align-items:center;justify-content:center;background:#39291e;padding:8px 12px}
+#demo button{color:#ffe1b6;border:1px solid #937255;border-radius:8px;min-height:34px;padding:4px 12px;font-weight:650}
+#pwsetup{border-top:1px solid #35353c;border-bottom:1px solid #35353c;margin:14px 0 10px;padding:4px 0}
+#pwsetup summary{display:flex;min-height:40px;align-items:center;gap:8px;cursor:pointer;list-style:none;font-size:14px;line-height:1.5}
+#pwsetup summary::-webkit-details-marker{display:none}
+#pwsetup summary:after{content:"";width:7px;height:7px;border-right:1.5px solid currentColor;border-bottom:1.5px solid currentColor;transform:rotate(45deg);margin:-4px 4px 0 3px}
+#pwsetup[open] summary:after{transform:rotate(225deg);margin-top:4px}
+#pwsetup summary svg{color:var(--accent)}#pwState{color:#c6c3c1;font-size:12px;margin-left:auto}
+#pwsetup[open]{padding-bottom:12px}
+.pwrow{display:grid;grid-template-columns:1fr 1fr;gap:12px;margin:6px 0}
+.pwinput{background:#131418;border-radius:10px;padding:11px 12px;display:block;width:100%;min-width:0;outline:none;color:var(--text);border:1px solid #44434a;font-size:16px;line-height:1.5}
+.pwinput:focus{border-color:var(--accent)}.pwinput::placeholder{font-size:14px}
+.helptext{font-size:13px;color:var(--sub);line-height:1.7}
+#gate{background:#1e1e24;width:min(462px,calc(100% - 24px));max-height:90dvh;border:1px solid #49484d;border-radius:19px;color:var(--text);padding:23px;box-shadow:0 24px 80px #0008}
+#gate::backdrop{background:rgb(5 6 10 / 77%)}
+:root:has(#gate[open]){overflow:hidden}
+#gate h2{font-size:21px;margin:0 0 8px}#gate p{font-size:14px;color:#d0cdca;overflow-wrap:anywhere}
+#gate .pwinput{margin-top:12px}
+#gate .gateRow{display:flex;gap:10px;justify-content:flex-end;align-items:center;margin-top:16px;flex-wrap:wrap}
+#gate #gateBack{padding:8px 15px;margin-right:auto}
+#gate #gateDelete{color:#ffae99;padding:6px 10px}
+#gate #gateError{margin-top:10px;color:#ffb9a5}
+#gate #sampleText{background:#15151a;border-radius:10px;border:1px solid #36363d;max-height:24vh;overflow:auto;color:var(--text);margin:12px 0;padding:12px 14px;white-space:pre-wrap}
+#gate #gateShare{font-size:14px;color:var(--accent);min-height:36px}
+#gate #gateShareNote{font-size:13px;color:var(--warm)}
+.actions .lock{margin-left:auto;color:var(--warm)}
+.actions .copyLink,.actions .attach{font-size:13px;color:var(--sub)}
+.actions .lock svg{margin-right:5px}.actions .attach+.edit{margin-left:0}
+.actions .attach{margin-left:auto}
+#manageCopy{font-size:14px;padding:6px 0;color:var(--accent)}
+@media(max-width:540px){.pwrow{grid-template-columns:1fr;gap:8px}#pwsetup summary{gap:6px;font-size:13px}#pwState{font-size:11px}.actions{gap:7px}.actions button{padding:3px;min-height:42px}.actions .copyLink{font-size:12px}#gate{padding:19px}#gate .gateRow{gap:6px}#demo{gap:5px;font-size:12px}}
+@media(max-width:350px){#pwState{font-size:0}#pwsetup summary{font-size:14px}#gate #gateBack{padding:8px 4px}}
+</style>
+</head>
+<body>
+<div id="demo" hidden><span id="demoLabel">離線預覽 · 裝置 A</span><button id="switchDevice" type="button">模擬換裝置</button></div>
+<main>
+<header>
+<div class="brand"><svg width="28" height="28" viewBox="0 0 28 28" aria-hidden="true"><path d="M2 10h24v13a3 3 0 0 1-3 3H5a3 3 0 0 1-3-3zM1 4L24 0l1 6L2 10Z" fill="#ffb269"/><path d="m7 3 4 5m4-6 4 5M11 14l7 4-7 4Z" stroke="#161519" stroke-width="2.2" fill="#161519"/></svg>散場後<small>AFTER FILM</small></div>
+<button id="share" class="link"><svg width="18" height="18" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="1.8"><path d="M12 15V2m-5 5 5-5 5 5M5 11H3v10h18V11h-2"/></svg>分享</button>
+</header>
+<section class="hero">
+<svg viewBox="0 0 800 210" preserveAspectRatio="xMaxYMid slice" xmlns="http://www.w3.org/2000/svg" aria-hidden="true">
+<defs>
+<linearGradient id="sky" x2="0" y2="1"><stop stop-color="#211e2d"/><stop offset=".5" stop-color="#673e42"/><stop offset=".76" stop-color="#e28c60"/><stop offset="1" stop-color="#4c3033"/></linearGradient>
+<linearGradient id="sun" x2=".2" y2="1"><stop stop-color="#ffedb0"/><stop offset="1" stop-color="#f58a4c"/></linearGradient>
+<radialGradient id="glow"><stop stop-color="#ffc67e" stop-opacity=".95"/><stop offset="1" stop-color="#fc916c" stop-opacity="0"/></radialGradient>
+<pattern id="stars" width="207" height="125" patternUnits="userSpaceOnUse"><g fill="#ffe0c8"><circle r="1.05" cx="17" cy="28"/><circle r=".7" cx="69" cy="64"/><circle r="1" cx="142" cy="82"/><circle r=".65" cx="81" cy="16"/><circle r=".6" cx="185" cy="38"/><circle r="1.1" cx="103" cy="115"/><circle r=".6" cx="56" cy="89"/><circle r=".65" cx="98" cy="49"/></g></pattern>
+<filter id="grain"><feTurbulence type="fractalNoise" baseFrequency=".75" numOctaves="3" stitchTiles="stitch"/></filter>
+</defs>
+<path fill="url(#sky)" d="M0 0h800v210H0z"/><path fill="url(#stars)" opacity=".7" d="M0 0h800v118H0z"/>
+<circle cx="655" cy="108" r="169" fill="url(#glow)"/>
+<circle cx="655" cy="108" r="69" fill="url(#sun)"/>
+<g transform="rotate(-23 655 108)" fill="none"><ellipse cx="655" cy="108" rx="184" ry="15" stroke="#ffdb9c" opacity=".52"/><path d="M471 108a184 15 0 0 0 368 0" stroke="#ffe3ad" stroke-width="4" opacity=".86"/><path d="M468 111a187 18 0 0 0 374 0" stroke="#fff1c9" stroke-width="1" opacity=".57"/></g>
+<path fill="#814447" opacity=".77" d="m0 110 330 9 88 21 54-5 67 19 40-15 27 7 12-3 38 16 53-19 26 3 48-19 17 2v84H0Z"/>
+<path fill="#4c303b" d="m0 110 342 14 120 25 34-5 96 31 56-10 29 4 48-20 12 3 40-16 23 6v68H0Z"/>
+<path fill="#2b222e" d="m0 118 442 21 62 26 30-1 60 19 54 2 57-10 24-10 24 1 47-15v59H0Z"/>
+<path fill="#181821" d="M0 92 382 130 431 160 470 162 541 194 601 189 663 197 742 180 800 174V210H0Z"/>
+<path filter="url(#grain)" opacity=".12" d="M0 0h800v210H0z"/>
+</svg>
+<div class="eyebrow">電影討論區</div>
+<h1 id="movie">散場後</h1>
+<p>聊聊你走出戲院後，還在想的那一幕。</p>
+</section>
+<div class="session" id="status" role="status" hidden></div>
+<div class="session" id="target" hidden><button id="cancel">取消回覆</button><span></span></div>
+<div id="storageWarn" hidden>這個瀏覽器無法儲存識別碼。若想日後自行管理，建議設定管理密碼並保存管理連結。</div>
+<form class="box" id="form">
+<fieldset id="fields">
+<div class="heading"><div class="row"><label for="nickname">暱稱</label><input id="nickname" type="text" placeholder="你的暱稱" required maxlength="16" autocomplete="off" aria-label="暱稱"></div><span>免註冊 · 公開討論</span></div>
+<textarea id="body" placeholder="寫下你的觀影心得…" required rows="3" maxlength="600" aria-label="留言內容"></textarea>
+<details id="pwsetup">
+<summary><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="1.7" aria-hidden="true"><rect x="4" y="10" width="16" height="12" rx="3"/><path d="M7 10V7a5 5 0 0 1 10 0v3m-5 5v3"/></svg>管理密碼（選填）<span id="pwState">可跨裝置編輯、刪除</span></summary>
+<div class="pwrow">
+<input id="newPass" class="pwinput" type="password" autocomplete="new-password" maxlength="128" aria-label="自訂管理密碼" placeholder="自訂管理密碼，至少 8 字">
+<input id="repeatPass" class="pwinput" type="password" autocomplete="new-password" maxlength="128" aria-label="再次輸入管理密碼" placeholder="再次輸入管理密碼">
+</div>
+<label class="switch"><input type="checkbox" id="showPost">顯示密碼</label>
+<p class="helptext">只保護這則留言或回覆，有密碼才能修改、刪除。請另設專用密碼，忘記後無法取回。留空則只能用原瀏覽器管理。</p>
+</details>
+
+<div class="bar">
+<div class="row"><label class="switch"><input type="checkbox" id="spoiler" checked>內含劇透</label><span class="muted" id="count">0 / 600</span></div>
+<button type="submit" id="send" class="cta"><span>送出留言</span><svg width="17" height="17" viewBox="0 0 24 24" stroke="currentColor" fill="none" stroke-width="2" aria-hidden="true"><path d="m3 3 18 9-18 9 2-9Zm2 9h16" stroke-linejoin="round"/></svg></button></div>
+</fieldset><p id="error" role="alert" hidden></p>
+</form>
+<nav><div class="sort" role="group" aria-label="篩選留言"><button data-key="all" aria-pressed="true">全部<span id="total"></span></button><button data-key="safe" aria-pressed="false">只看無雷</button><button data-key="own" aria-pressed="false">我的留言</button></div>
+<button class="link" id="sync" aria-label="更新留言"><svg width="16" height="16" viewBox="0 0 24 24" fill="none" stroke="currentColor" stroke-width="2"><path d="M21 10a9 9 0 1 0-1.5 7M21 3v7h-7"/></svg><span>更新留言</span></button>
+</nav>
+<section id="feed" aria-label="討論內容"></section>
+<footer>「我的留言」只列出這個瀏覽器發表的內容。設過管理密碼的留言可在其他裝置點「密碼管理」編輯或刪除。<br>沒有設密碼時，清除網站資料、退出無痕模式或換裝置，會失去自行管理的權限。請避免使用共用裝置。<br>暱稱由訪客自填，未驗證身分。請勿留下個資。<br>有雷留言預設收起，點開後才會顯示。是否含雷由留言者自行標記。</footer>
+<div id="notice" role="status" hidden></div>
+</main>
+<dialog id="gate" aria-labelledby="gateTitle">
+<form id="gateForm" autocomplete="off">
+<h2 id="gateTitle">密碼管理</h2>
+<p id="gateIntro"></p>
+<div id="gateInputs">
+<input class="pwinput" type="password" id="gatePass" aria-label="管理密碼" placeholder="輸入此則留言的管理密碼" autocomplete="off" maxlength="128">
+<input class="pwinput" type="password" id="gateRepeat" aria-label="確認管理密碼" placeholder="再輸入一次" autocomplete="new-password" maxlength="128" hidden>
+<label class="switch"><input type="checkbox" id="showGate">顯示密碼</label>
+</div>
+<div id="gateResult" hidden>
+<p id="sampleText"></p>
+<button type="button" id="gateShare">複製管理連結</button>
+<p id="gateShareNote" role="status"></p>
+</div>
+<p id="gateError" role="alert" hidden></p>
+<div class="gateRow"><button type="button" id="gateBack">取消</button><button type="button" id="gateDelete" hidden>刪除</button><button type="button" class="cta" id="gateEdit" hidden>編輯</button><button class="cta" type="submit" id="gateSubmit">驗證密碼</button></div>
+</form></dialog>
+<dialog id="manage" aria-labelledby="dialogTitle">
+<form id="manager">
+<h2 id="dialogTitle">編輯留言</h2>
+<p id="desc"></p>
+<div id="editFields">
+<textarea id="editBody" aria-label="修改內容" rows="5" maxlength="600"></textarea>
+<div class="bar"><label class="switch"><input id="editTag" type="checkbox">內含劇透</label><span id="editcount"></span></div>
+</div>
+<p id="memo"></p>
+<p id="warn" role="alert" hidden></p>
+<div class="dialog-actions">
+<button id="discard" type="button">取消</button>
+<button id="confirm" class="cta" type="submit">儲存修改</button>
+</div></form></dialog>
+
+<script>
+'use strict';
+const config={"api":"https://script.google.com/macros/s/AKfycbwUWgcvsvuqo_RzTV8REPa4gU-DXVNhzGZ_tdtRhkVIo70lHWfyOH6sEUXjnjg23XtcAw/exec","title":"電影同好會","preview":false};
+const $=id=>document.getElementById(id);
+const demo=config.preview, movie=config.title, board=config.api;
+document.title=movie+'｜散場後'; $('movie').textContent=movie;
+$('demo').hidden=!demo; $('share').hidden=demo;
+let posts=[],filter='all',target=null,busy=false,updating=false,allow=false,review=false;
+let opened=new Set(),timer,pending=null;
+let privatePosts=[],canEdit=false,choice=null;
+function rand(){
+  return Array.from(crypto.getRandomValues(new Uint8Array(16)),n=>n.toString(16).padStart(2,'0')).join('');
+}
+const key='af:'+board.slice(-30)+':';
+function save(k,v){try{localStorage.setItem(key+k,v)}catch{}}
+function recall(k){try{return localStorage.getItem(key+k)||''}catch{return ''}}
+const prev=demo?'':recall('user');
+let device=/^[0-9a-f]{32}$/.test(prev)?prev:rand();
+if(!demo){save('user',device);$('nickname').value=recall('nick');$('storageWarn').hidden=recall('user')===device}
+function node(tag,cls,str){const el=document.createElement(tag);if(cls)el.className=cls;if(str!==undefined)el.textContent=str;return el}
+function note(text){clearTimeout(timer);$('notice').textContent=text;$('notice').hidden=false;timer=setTimeout(()=>$('notice').hidden=true,3700)}
+function error(text){$('error').textContent=text;$('error').hidden=!text}
+function status(text){$('status').textContent=text;$('status').hidden=!text}
+function state(){
+  $('fields').disabled=busy;
+  $('send').disabled=!allow||busy||updating;
+  $('sync').disabled=busy||updating;
+  $('cancel').disabled=busy;$('switchDevice').disabled=busy||updating;
+  for(const btn of document.querySelectorAll('.actions button'))btn.disabled=busy||updating;
+  $('send').firstElementChild.textContent=busy?'送出中…':target?'送出回覆':review?'送出審核':'送出留言';
+  $('sync').lastElementChild.textContent=updating?'更新中…':'更新留言';
+}
+function applyMode(){
+  if(!canEdit)status('討論已結束，仍可用「我的留言」或「密碼管理」刪除自己的內容。');
+  else if(!allow)status('本區已達留言上限，仍可管理自己的留言。');
+  else if(review)status('管理員開啟了發布前審核，留言通過後才會顯示。');
+  else status('');
+  state();
+}
+function address(post){
+  if(busy)return;
+  target=post;$('target').hidden=!post;
+  $('target').querySelector('span').textContent=post?'回覆 '+post.nick:'';
+  $('spoiler').disabled=Boolean(post&&post.spoiler);
+  $('spoiler').checked=true;
+  $('body').placeholder=post?'寫下你的回覆…':'寫下你的觀影心得…';
+  state();
+  if(post){$('target').scrollIntoView({block:'start'});($('nickname').value?$('body'):$('nickname')).focus()}
+}
+// 'read' 與所有寫入皆在 POST 本文送出憑證。網址、暱稱與留言編號均不授權操作。
+function accept(result){
+  const old=posts.concat(privatePosts);
+  posts=result.items;
+  privatePosts=result.privateItems||[];
+  allow=result.open;canEdit=result.canEdit;review=result.review;
+  if(target){
+    const live=posts.find(p=>p.id===target.id&&!p.deleted);
+    if(!live&&!busy)address(null);
+    if(live){target=live;$('spoiler').disabled=live.spoiler;if(live.spoiler)$('spoiler').checked=true}
+  }
+  for(const p of posts.concat(privatePosts)){
+    const was=old.find(o=>o.id===p.id);
+    if(!was||was.rev!==p.rev||was.spoiler!==p.spoiler)opened.delete(p.id);
+  }
+  applyMode();render();state();
+}
+// 每則使用不同的 128 位元亂數編號作為鹽。密碼只在這次輸入時存在，不寫入瀏覽器儲存區。
+async function passwordProof(password,id){
+  if(!globalThis.crypto?.subtle)throw Error('webcrypto');
+  const enc=new TextEncoder();
+  const material=await crypto.subtle.importKey('raw',enc.encode(password.normalize('NFC')),'PBKDF2',false,['deriveBits']);
+  const bytes=await crypto.subtle.deriveBits({name:'PBKDF2',salt:enc.encode('MovieTalk-3/'+id),iterations:600000,hash:'SHA-256'},material,256);
+  return Array.from(new Uint8Array(bytes),x=>x.toString(16).padStart(2,'0')).join('');
+}
+function passError(value,again){
+  if(!value.trim()||Array.from(value.normalize('NFC')).length<8||value.length>128)return '管理密碼請用 8 至 128 個字元，請勿使用其他網站的密碼。';
+  if(value.normalize('NFC')!==again.normalize('NFC'))return '兩次密碼不同，請重新確認。';
+  return '';
+}
+function cryptoMessage(){return '此瀏覽器無法使用密碼功能。請透過 HTTPS 開啟正式網站，或使用最新版 Chrome 開啟設定助手。'}
+function showPassword(ids,show){for(const id of ids)$(id).type=show?'text':'password'}
+$('showPost').onchange=()=>showPassword(['newPass','repeatPass'],$('showPost').checked);
+$('showGate').onchange=()=>showPassword(['gatePass','gateRepeat'],$('showGate').checked);
+function passState(){
+  $('pwState').textContent=$('newPass').value||$('repeatPass').value?'已輸入密碼':'可跨裝置編輯、刪除';
+}
+$('newPass').oninput=$('repeatPass').oninput=passState;
+function resetNew(){
+  $('newPass').value='';$('repeatPass').value='';$('pwsetup').open=false;
+  $('showPost').checked=false;showPassword(['newPass','repeatPass'],false);passState()
+}
+function resetGate(){
+  $('gatePass').value='';$('gateRepeat').value='';$('showGate').checked=false;
+  showPassword(['gatePass','gateRepeat'],false);
+}
+function transport(d){
+  if(demo)return simulate(d);
+  return call({...d,action:['post','edit','delete'].includes(d.action)?d.action+'3':d.action});
+}
+let gateState=null;
+function linkFor(id){return location.origin+location.pathname+'#manage='+id}
+async function copyManage(id,output){
+  if(demo){note('預覽請使用上方「模擬換裝置」。');return}
+  const address=linkFor(id);
+  try{
+    await navigator.clipboard.writeText(address);
+    const msg='已複製管理連結，使用時還需要密碼。';
+    if(output)output.textContent=msg;else note(msg);
+  }catch{prompt('複製管理連結，使用時還需要密碼。',address)}
+}
+function gateError(msg){
+  $('gateError').textContent=msg;$('gateError').hidden=!msg;
+}
+function requestAccess(post,attach=false){
+  if(busy||updating||$('manage').open||$('gate').open||post.deleted)return;
+  gateState={post,attach};
+  resetGate();gateError('');
+  $('gateTitle').textContent=attach?'設定管理密碼':'密碼管理';
+  $('gateIntro').textContent=attach?'為這則內容設定 8 至 128 字的專用密碼。以後在任何裝置編輯或刪除都需要它。忘記後無法取回。':'輸入發表時設定的管理密碼，驗證後即可管理這一則內容。';
+  $('gatePass').placeholder=attach?'設定管理密碼，至少 8 字':'輸入管理密碼';
+  $('gatePass').autocomplete=attach?'new-password':'off';
+  $('gateRepeat').hidden=!attach;
+  $('gateInputs').hidden=false;$('gateResult').hidden=true;
+  $('gateEdit').hidden=true;$('gateDelete').hidden=true;
+  $('gateBack').textContent='取消';$('gateSubmit').hidden=false;
+  $('gateSubmit').textContent=attach?'設定密碼':'驗證密碼';
+  $('gateShareNote').textContent='';
+  $('gate').showModal();$('gatePass').focus();
+}
+function closeGate(){
+  gateState=null;resetGate();$('sampleText').textContent='';$('gateIntro').textContent='';
+  if($('gate').open)$('gate').close();
+}
+$('gateBack').onclick=()=>{if(!busy)closeGate()};
+$('gate').oncancel=ev=>{ev.preventDefault();if(!busy)closeGate()};
+$('gateShare').onclick=()=>{if(gateState?.item)copyManage(gateState.item.id,$('gateShareNote'))};
+function continueWith(action){
+  if(busy||!gateState?.item||!gateState?.proof)return;
+  const {item,proof}=gateState;closeGate();manage(item,action,proof);
+}
+$('gateEdit').onclick=()=>continueWith('edit');
+$('gateDelete').onclick=()=>continueWith('delete');
+$('gateForm').onsubmit=async ev=>{
+  ev.preventDefault();
+  if(!gateState||busy||updating||gateState.item)return;
+  const {post,attach}=gateState;
+  const password=$('gatePass').value;
+  const problem=attach?passError(password,$('gateRepeat').value):(!password?'請輸入管理密碼。':'');
+  if(problem){gateError(problem);return}
+  const button=$('gateSubmit'),label=button.textContent;
+  busy=true;state();gateError('');button.textContent=attach?'設定中…':'驗證中…';
+  const controls=Array.from($('gateForm').querySelectorAll('button,input'));
+  controls.forEach(el=>el.disabled=true);
+  try{
+    const proof=await passwordProof(password,post.id);
+    const res=await transport({device,action:attach?'protect':'unlock',id:post.id,rev:post.rev||0,proof});
+    if(!res.ok){gateError(res.message);$('gatePass').value='';$('gateRepeat').value='';return}
+    resetGate();
+    if(attach){
+      closeGate();accept(res);
+      note('已設定管理密碼。其他裝置也可用「密碼管理」。');return
+    }
+    const item=res.item;
+    if(!item||item.id!==post.id||!item.protected)throw Error('wrong item');
+    gateState.item=item;gateState.proof=proof;
+    canEdit=res.canEdit;review=res.review;
+    $('gateTitle').textContent='管理這則'+(item.parent?'回覆':'留言');
+    $('gateIntro').textContent=item.nick+(item.hidden?' · 未公開':'')+(item.spoiler?' · 有雷':'')+(!canEdit?' · 已停止編輯':'');
+    $('gateInputs').hidden=true;$('gateResult').hidden=false;
+    $('sampleText').textContent=item.text;$('gateShare').hidden=demo;
+    $('gateShareNote').textContent=demo?'此為離線預覽。':'建議保留管理連結，方便在內容待審時繼續管理。';
+    $('gateEdit').hidden=!canEdit;$('gateDelete').hidden=false;button.hidden=true;
+    $('gateBack').textContent='關閉';
+  }catch(err){gateError(err.message==='webcrypto'?cryptoMessage():'暫時無法確認結果，請更新留言後再試。')}
+  finally{
+    busy=false;state();button.textContent=label;
+    controls.forEach(el=>el.disabled=false);
+    if($('gate').open)($('gateInputs').hidden?$('gateBack'):$('gatePass')).focus();
+  }
+};
+function checkManageLink(){
+  if(demo||busy||updating||$('gate').open||$('manage').open)return;
+  const ref=location.hash.match(/^#manage=([a-f0-9]{32})$/);
+  if(!ref)return;
+  requestAccess({id:ref[1],protected:true});
+  try{history.replaceState(null,'',location.pathname+location.search)}catch{}
+}
+if(!demo)window.addEventListener('hashchange',checkManageLink);
+
+function manage(p,action,proof){
+  if(busy||updating||p.deleted||(p.protected?!proof:!p.mine))return;
+  const del=action==='delete', kind=p.parent?'回覆':'留言';
+  choice={p,action,proof};
+  $('dialogTitle').textContent=del?'刪除這則'+kind+'？':'編輯'+kind;
+  $('desc').textContent=del?'確認後，這則'+kind+'的暱稱和內容會從目前的留言表移除，無法自行復原。':'以「'+p.nick+'」發表。儲存後將標示為已編輯。';
+  $('editFields').hidden=del;$('editBody').value=del?'':p.text;
+  $('editcount').textContent=p.text.length+' / 600';
+  $('editTag').checked=Boolean(p.spoiler||p.parentSpoiler);
+  $('editTag').disabled=Boolean(p.parentSpoiler);
+  $('memo').textContent=del?(p.parent?'只會移除這則回覆。':'其他人的回覆會保留。若有回覆，原處會顯示「原留言已由作者刪除」。'):
+    [p.parentSpoiler?'原留言含劇透，回覆也會標記為有雷。':'',p.hidden?'原內容尚未公開，修改後仍會保持未公開。':review?'修改後需要管理員再次審核。':''].filter(Boolean).join(' ');
+  $('memo').hidden=!$('memo').textContent;$('warn').hidden=true;
+  $('confirm').classList.toggle('danger',del);
+  $('confirm').textContent=del?'確認刪除':'儲存修改';
+  $('manage').showModal();(del?$('discard'):$('editBody')).focus();
+}
+function caution(msg){$('warn').textContent=msg;$('warn').hidden=false}
+$('editBody').oninput=()=>{$('editcount').textContent=$('editBody').value.length+' / 600'};
+$('discard').onclick=()=>{if(!busy)$('manage').close()};
+$('manage').oncancel=e=>{if(busy)e.preventDefault()};
+$('manage').onclose=()=>{choice=null;$('editBody').value='';$('desc').textContent=''};
+$('manager').addEventListener('submit',async ev=>{
+  ev.preventDefault();if(!choice||busy||updating)return;
+  const {p,action,proof}=choice;
+  const data={device,action,id:p.id,rev:p.rev||0};
+  if(proof)data.proof=proof;
+  if(action==='edit'){
+    data.text=$('editBody').value.trim();data.spoiler=$('editTag').checked;
+    if(!data.text){caution('請寫下內容。若想移除留言，請取消後選擇刪除。');return}
+    if(data.text===p.text&&data.spoiler===p.spoiler){caution('內容與原本相同。');return}
+  }
+  const label=$('confirm').textContent,lockTag=$('editTag').disabled;
+  busy=true;state();$('warn').hidden=true;
+  $('confirm').textContent=action==='edit'?'儲存中…':'刪除中…';
+  for(const id of ['confirm','discard','editBody','editTag'])$(id).disabled=true;
+  try{
+    const res=await transport(data);
+    if(!res.ok){caution(res.message);return}
+    busy=false;
+    if(action==='edit' && (res.hiddenAfter || (filter==='safe'&&data.spoiler)))filter=p.mine?'own':'all';
+    if(action==='delete'&&target?.id===p.id)address(null);
+    $('manage').close();
+    accept(res);
+    note(action==='delete'?(p.parent?'回覆已刪除。':'留言已刪除。'):res.hiddenAfter?'已更新，尚未公開。可用管理連結繼續操作。':'修改已儲存。');
+  }catch{caution('無法確認變更。請先取消並更新留言，確認結果後再操作。')}
+  finally{
+    busy=false;
+    for(const id of ['confirm','discard','editBody'])$(id).disabled=false;
+    $('editTag').disabled=lockTag;$('confirm').textContent=label;state();
+  }
+});
+// 離線預覽。兩部模擬裝置只在此視窗共用範例資料。
+const demoOwners=new Map(),demoPasswords=new Map(),demoTries=new Map();
+const demoA=device,demoB=rand();
+function simulate(d){
+  let items=posts.map(p=>({...p}));
+  const r={ok:true,items,privateItems:[],review:false,open:true,canEdit:true};
+  if(d.action==='post'){
+    const parent=items.find(p=>p.id===d.parent);
+    const p={id:d.ref||rand(),parent:d.parent,nick:d.nick,text:d.text,ts:Date.now(),rev:0,mine:true,protected:Boolean(d.proof),
+       spoiler:d.spoiler||Boolean(parent?.spoiler),parentSpoiler:Boolean(parent?.spoiler)};
+    demoOwners.set(p.id,device);
+    if(d.proof)demoPasswords.set(p.id,d.proof);
+    items.push(p);r.added=p.id;
+  }else{
+    const p=items.find(o=>o.id===d.id&&!o.deleted);
+    if(!p)return {ok:false,message:'找不到這則留言。'};
+    if(p.protected){
+      const now=Date.now(),until=demoTries.get(p.id);
+      let count=until&&until.end>now?until.count:0;
+      if(count>=5)return {ok:false,message:'已暫停密碼驗證，請稍後再試。'};
+      if(!d.proof||demoPasswords.get(p.id)!==d.proof){
+        count++;demoTries.set(p.id,{count,end:count===5?now+300000:count===1?now+600000:until.end});
+        return {ok:false,message:count>=5?'密碼錯誤已達 5 次，請 5 分鐘後再試。':'管理密碼不正確，請再試一次。'};
+      }
+      demoTries.delete(p.id);
+      if(d.action==='unlock')return {ok:true,item:p,canEdit:true,review:false};
+    }else if(!p.mine||d.action==='unlock')return {ok:false,message:'這則留言只能由原瀏覽器管理。'};
+    if(d.action==='protect'&&!p.protected&&p.mine&&d.proof){
+      demoPasswords.set(p.id,d.proof);p.protected=true;
+    }else if(d.action==='edit'){
+      p.text=d.text;p.spoiler=d.spoiler||Boolean(p.parentSpoiler);p.rev=Date.now();
+      for(const child of items.filter(x=>x.parent===p.id))child.parentSpoiler=p.spoiler;
+    }else if(d.action==='delete'){
+      p.deleted=true;p.mine=false;p.nick='';p.text='';p.protected=false;demoPasswords.delete(p.id);
+      r.items=items.filter(o=>!o.deleted||(!o.parent&&items.some(c=>c.parent===o.id&&!c.deleted)));
+    }else return {ok:false,message:'請重新整理。'};
+  }
+  return r;
+}
+$('switchDevice').onclick=()=>{
+  if(!demo||busy||updating)return;
+  device=device===demoA?demoB:demoA;
+  $('demoLabel').textContent=device===demoA?'離線預覽 · 裝置 A':'離線預覽 · 裝置 B';
+  $('switchDevice').textContent=device===demoA?'模擬換裝置':'回到裝置 A';
+  for(const p of posts)p.mine=!p.deleted&&demoOwners.get(p.id)===device;
+  $('form').reset();resetNew();$('count').textContent='0 / 600';pending=null;
+  filter='all';opened.clear();address(null);error('');render();state();
+  note('已切換裝置。找到該則內容，點「密碼管理」。');
+};
+function replyButton(post,box){
+  const action=node('button','reply','↩　回覆');
+  action.onclick=()=>address(post);box.append(action);
+}
+function drawPost(p,child,children){
+  const el=node('article',child?'child':'post'),user=node('div','user');
+  if(p.deleted){
+    el.append(node('p','tombstone','原留言已由作者刪除'));
+    for(const c of (children||[]))el.append(drawPost(c,true));
+    return el;
+  }
+  const initial=Array.from(p.nick)[0]||'影',h=(initial.codePointAt(0)*41)%360;
+  const icon=node('span','avatar',initial);icon.setAttribute('aria-hidden','true');
+  icon.style.background='hsl('+h+' 29% 22%)';icon.style.color='hsl('+h+' 68% 82%)';
+  const time=node('time','stamp',new Date(p.ts).toLocaleString('zh-TW',{month:'numeric',day:'numeric',hour:'2-digit',minute:'2-digit',hour12:false}));
+  user.append(icon,node('strong','',p.nick));
+  if(p.mine)user.append(node('span','badge own','我的'));
+  if(p.rev)time.classList.add('edited');
+  if(p.spoiler||p.parentSpoiler)user.append(node('span','badge','有雷'));user.append(time);el.append(user);
+  const content=node('div','content');
+  content.append(node('p','words',p.text));
+  if(p.hidden)el.append(node('p','private-info','未公開 · 待審核或已隱藏'));
+  if(filter==='own'&&p.parent)el.append(node('div','muted','這是你發表的回覆'));
+  const actions=node('div','actions');
+  if(!child&&!p.parent&&allow&&!p.hidden&&filter!=='own')replyButton(p,actions);
+  if(p.protected){
+    if(p.mine&&!demo){
+      const link=node('button','copyLink','複製管理連結');link.onclick=()=>copyManage(p.id);actions.append(link)
+    }
+    const access=node('button','lock','密碼管理');
+    access.onclick=()=>requestAccess(p);actions.append(access);
+  }else if(p.mine){
+    if(canEdit){
+      const extra=node('button','attach','設定密碼');extra.onclick=()=>requestAccess(p,true);actions.append(extra);
+      const edit=node('button','edit','編輯');edit.onclick=()=>manage(p,'edit');actions.append(edit)
+    }
+    const del=node('button','remove','刪除');del.onclick=()=>manage(p,'delete');actions.append(del)
+  }
+  if(!p.mine && !p.protected && actions.childElementCount)content.append(actions);
+  const kids=node('div');
+  if(children)for(const childPost of children)kids.append(drawPost(childPost,true));
+  if(p.spoiler||p.parentSpoiler){
+    const fold=node('button','fold');
+    function paint(){const shown=opened.has(p.id);content.hidden=!shown;kids.hidden=!shown;fold.setAttribute('aria-expanded',String(shown));fold.textContent=shown?'收起劇透  ⌃':'含有劇透，點開查看'+(children&&children.length?'（含 '+children.length+' 則回覆）':'')+'  ⌄'}
+    fold.onclick=()=>{if(opened.has(p.id))opened.delete(p.id);else opened.add(p.id);paint()};
+    paint();el.append(fold)
+  }
+  el.append(content);if((p.mine||p.protected)&&actions.childElementCount)el.append(actions);if(children&&children.length)el.append(kids);return el;
+}
+function render(){
+  $('total').textContent=posts.filter(p=>!p.deleted).length;
+  document.querySelectorAll('[data-key]').forEach(b=>b.setAttribute('aria-pressed',String(b.dataset.key===filter)));
+  if(filter==='own'){
+    const personal=posts.filter(p=>p.mine).concat(privatePosts).sort((a,b)=>b.ts-a.ts);
+    const pane=document.createDocumentFragment();
+    if(!personal.length)pane.append(node('p','empty','這個瀏覽器尚未發表留言。若曾設定密碼，請到「全部」找到留言並點「密碼管理」。'));
+    else for(const p of personal)pane.append(drawPost(p,false));
+    $('feed').replaceChildren(pane);
+    return;
+  }
+  const items=posts.filter(p=>filter==='all'||(!p.spoiler && !p.parentSpoiler));
+  const groups=new Map();
+  items.filter(p=>!p.parent).forEach(p=>groups.set(p.id,{p,ts:p.ts,list:[]}));
+  items.filter(p=>p.parent).forEach(p=>{const g=groups.get(p.parent);if(g){g.list.push(p);g.ts=Math.max(g.ts,p.ts)}});
+  const list=Array.from(groups.values()).filter(g=>!g.p.deleted||g.list.length).sort((a,b)=>b.ts-a.ts);
+  const frag=document.createDocumentFragment();
+  for(const g of list)frag.append(drawPost(g.p,false,g.list.sort((a,b)=>a.ts-b.ts)));
+  if(!list.length){const empty=node('div','empty');empty.append(node('strong','',filter==='safe'?'目前沒有無雷留言':'目前還沒有留言'));if(allow)empty.append(node('p','','最讓你印象深刻的是哪一幕？'));frag.append(empty)}
+  $('feed').replaceChildren(frag);
+}
+async function call(payload){
+  const ctrl=new AbortController(),timeout=setTimeout(()=>ctrl.abort(),24000);
+  try {
+    const opt={credentials:'omit',redirect:'follow',signal:ctrl.signal};
+    if(payload){opt.method='POST';opt.headers={'Content-Type':'text/plain;charset=utf-8'};opt.body=JSON.stringify(payload)}
+    const response=await fetch(board+(payload?'':'?ts='+Date.now()),opt);
+    if(!response.ok)throw Error();
+    const body=await response.json();if(body.version!=='afterfilm-3')return {ok:false,message:'請管理員把 Apps Script 更新並部署到第 3 版。'};return body;
+  } finally{clearTimeout(timeout)}
+}
+async function sync(){
+  if(updating||busy)return;
+  if(demo){render();note('目前是試用畫面');return}
+  updating=true;state();
+  try{
+    const r=await call({action:'read',device});
+    if(!r.ok){status(r.message);allow=false;render();return}
+    accept(r);
+  }catch{status('暫時無法讀取，請點「更新留言」重試。若持續失敗，請通知管理員檢查部署權限。')}
+  finally{updating=false;state();checkManageLink()}
+}
+$('form').addEventListener('submit',async ev=>{
+  ev.preventDefault();
+  if(busy||updating||!allow)return;
+  const nick=$('nickname').value.trim(),text=$('body').value.trim();
+  if(!nick||!text){error('暱稱和留言都要填寫。');return}
+  const password=$('newPass').value,repeat=$('repeatPass').value;
+  if(password||repeat){
+    const problem=passError(password,repeat);
+    if(problem){$('pwsetup').open=true;error(problem);return}
+  }
+  const data={action:'post',nick,text,spoiler:$('spoiler').checked,parent:target?target.id:'',device};
+  const sig=JSON.stringify(data)+Boolean(password);
+  if(!pending||sig!==pending.sig)pending={sig,nonce:rand(),ref:rand()};
+  data.nonce=pending.nonce;busy=true;state();error('');
+  let sent=false;
+  try{
+    if(password){
+      data.ref=pending.ref;
+      data.proof=await passwordProof(password,data.ref);
+    }
+    const response=await transport(data);
+    if(!response.ok){error(response.message);return}
+    sent=true;pending=null;
+    if(!demo)save('nick',nick);
+    if(response.review)filter='own';
+    else if(filter!=='own'&&data.spoiler)filter='all';
+    accept(response);
+    if(response.duplicate)note('上次已送出。請以當時的管理設定為準。');
+    else if(password)note(demo?'已設定密碼。按上方「模擬換裝置」試試看。':response.review?'等待審核。請到「我的留言」複製管理連結。':'已發布。可從「我的留言」複製管理連結。');
+    else note(response.review?'已收到，等待審核。可從「我的留言」管理。':demo?'已加入預覽，未上傳。':data.spoiler?'已發布，劇透內容已收起。':'已發布。');
+    $('body').value='';$('count').textContent='0 / 600';resetNew();
+  }catch(err){error(err.message==='webcrypto'?cryptoMessage():'無法確認是否送達，請先更新留言查看。若仍未出現，再按一次送出。')}
+  finally{
+    busy=false;if(sent){address(null);applyMode();render()}state();
+
+  }
+});
+$('cancel').onclick=()=>address(null);
+$('sync').onclick=sync;
+$('body').oninput=()=>{$('count').textContent=$('body').value.length+' / 600'};
+document.querySelectorAll('[data-key]').forEach(b=>b.onclick=()=>{filter=b.dataset.key;render()});
+$('share').onclick=async()=>{
+  const url=location.origin+location.pathname;
+  try{if(navigator.share){await navigator.share({title:document.title,url});return}
+    await navigator.clipboard.writeText(url);note('已複製討論區網址。')
+  }catch(err){if(err.name!=='AbortError')prompt('複製討論區網址',url)}
+};
+if(demo){
+  const t=Date.now();
+  posts=[
+    {id:'1',mine:true,rev:0,parent:'',ts:t-900000,spoiler:false,nick:'第七排靠走道',text:'散場後腦中一直在播片尾那首歌。你們最喜歡哪一段配樂？'},
+    {id:'2',parent:'',ts:t-720000,spoiler:true,nick:'小島',text:'第一次看只注意到最後的背影，第二次才發現牆上的時鐘停了。'},
+    {id:'3',mine:false,rev:0,parent:'1',ts:t-500000,spoiler:false,nick:'阿光',text:'想投開場的鋼琴一票。前面幾個音一出來就安靜了。'}
+    ,{id:'4',mine:true,rev:0,parent:'2',ts:t-420000,spoiler:true,parentSpoiler:true,nick:'第七排靠走道',text:'這個細節我第二次看才注意到。'}
+  ];
+  const ids=new Map(posts.map(p=>[p.id,rand()]));
+  for(const p of posts){
+    p.id=ids.get(p.id);p.parent=ids.get(p.parent)||'';
+    if(p.mine)demoOwners.set(p.id,demoA);
+  }
+  allow=true;canEdit=true;render();state()
+}else{status('正在讀取留言…');sync()}
+</script></body></html>
